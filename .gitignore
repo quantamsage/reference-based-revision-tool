@@ -6,3 +6,7 @@
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Build output (executables are attached to GitHub releases, not kept in git)
+build/*
+!build/.gitkeep

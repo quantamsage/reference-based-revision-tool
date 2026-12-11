@@ -1,5 +1,7 @@
 # Revision Tool: document-grounded exam revision
 
+[![CI](https://github.com/quantamsage/reference-based-revision-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/quantamsage/reference-based-revision-tool/actions/workflows/ci.yml)
+
 A web application for revising past examination papers. You upload a question paper and up to five reference documents, which can be notes, textbook chapters or handouts. The app extracts the questions and answers each one **from your documents first**. It uses external web sources only when your documents are not enough, and every answer is labelled with where its information came from:
 
 | Status | Meaning |
@@ -17,7 +19,7 @@ The app does not trust the model's citations blindly:
 ## Project layout
 
 ```
-build/   compiled executables (revisiontool.exe, revisiontool-linux-amd64)
+build/   output of the build scripts (not kept in git)
 code/    Go source code (module "revisiontool")
   cmd/revisiontool/   main program
   internal/config     settings from environment variables / .env
@@ -35,11 +37,13 @@ build.ps1, build.sh  build scripts
 
 ## Quick start with the prebuilt executable
 
+Prebuilt executables are attached to each [release](https://github.com/quantamsage/reference-based-revision-tool/releases), built from the tagged code by the release workflow, with SHA-256 checksums. They are not stored in git. To build your own, see the next section.
+
 1. Get an LLM API key (see [Getting an API key](#getting-an-api-key)).
 2. Copy `.env.example` to `.env` in the folder you will run the program from, and paste your key into it.
-3. Run the executable:
-   - **Windows:** `build\revisiontool.exe`
-   - **Linux:** `chmod +x build/revisiontool-linux-amd64 && ./build/revisiontool-linux-amd64`
+3. Download the executable for your system from the latest release and run it:
+   - **Windows:** `revisiontool.exe`
+   - **Linux:** `chmod +x revisiontool-linux-amd64 && ./revisiontool-linux-amd64`
 4. Open <http://127.0.0.1:8080> in your browser.
 
 The program creates `revision.db` (the SQLite database) in the current folder. Uploaded files are not stored; only their extracted text is kept.
